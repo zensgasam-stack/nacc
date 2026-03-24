@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>n/acc — Nepal Accelerationism</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,900&family=IBM+Plex+Mono:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C0392B;
+    --deep-red: #7B1A10;
+    --cream: #F5F0E8;
+    --dark: #0D0D0D;
+    --mid: #1A1A1A;
+    --muted: #666;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+  }
+
+  .tagline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(96px, 18vw, 220px);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero-title span {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 120px 24px;
+  }
+
+  .manifesto-section {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .manifesto-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .open-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--cream);
+    margin-bottom: 48px;
+  }
+
+  .open-line .word {
+    display: block;
+    font-style: italic;
+    font-size: clamp(52px, 10vw, 96px);
+    font-weight: 900;
+    color: var(--red);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-top: 8px;
+  }
+
+  p {
+    color: #C8C0B0;
+    margin-bottom: 24px;
+    font-size: clamp(18px, 2vw, 21px);
+  }
+
+  .heavy {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.4;
+  }
+
+  .break-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    font-style: italic;
+    color: var(--red);
+    line-height: 1.2;
+    margin: 48px 0;
+    display: block;
+  }
+
+  .stacked {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(13px, 1.5vw, 16px);
+    line-height: 2.2;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    border-left: 2px solid var(--red);
+    padding-left: 28px;
+    margin: 40px 0;
+  }
+
+  .stacked .crossed {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--red);
+  }
+
+  .stacked .after {
+    color: var(--cream);
+  }
+
+  em-block {
+    display: block;
+    font-style: italic;
+    font-size: clamp(20px, 2.5vw, 26px);
+    color: var(--cream);
+    font-family: 'EB Garamond', serif;
+    margin: 40px 0;
+    line-height: 1.6;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 64px 0;
+  }
+
+  .red-divider {
+    border: none;
+    border-top: 1px solid var(--deep-red);
+    margin: 64px 0;
+  }
+
+  /* BELIEF SECTION */
+  .belief-list {
+    list-style: none;
+    margin: 32px 0;
+  }
+
+  .belief-list li {
+    font-size: clamp(17px, 2vw, 20px);
+    color: #C8C0B0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .belief-list li::before {
+    content: '—';
+    color: var(--red);
+    position: absolute;
+    left: 0;
+  }
+
+  /* ENDING */
+  .ending {
+    text-align: center;
+    padding: 80px 24px;
+    border-top: 1px solid var(--border);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .ending-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .ending-big span {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  .ending-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 80px;
+  }
+
+  /* CTA CARDS */
+  .cta-section {
+    padding: 0 24px 120px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .cta-card {
+    background: var(--mid);
+    padding: 48px 40px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--red);
+    transition: height 0.3s ease;
+  }
+
+  .cta-card:hover {
+    background: #1F1F1F;
+  }
+
+  .cta-card:hover::before {
+    height: 100%;
+  }
+
+  .cta-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .cta-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* CONTACT FORM */
+  .contact-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 160px;
+  }
+
+  .contact-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .contact-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  .field {
+    margin-bottom: 24px;
+  }
+
+  label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    color: var(--cream);
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    padding: 12px 0;
+    outline: none;
+    transition: border-color 0.3s ease;
+    -webkit-appearance: none;
+  }
+
+  select {
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  select option {
+    background: var(--mid);
+    color: var(--cream);
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-bottom-color: var(--red);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #444;
+  }
+
+  textarea {
+    resize: none;
+    min-height: 120px;
+  }
+
+  .submit-btn {
+    margin-top: 40px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--cream);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 20px 56px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+    display: block;
+    width: 100%;
+  }
+
+  .submit-btn:hover {
+    background: var(--red);
+    color: var(--cream);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .form-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #444;
+    margin-top: 20px;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  /* SUCCESS STATE */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 64px 24px;
+  }
+
+  .success-msg.show { display: block; }
+
+  .success-msg h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  .success-msg p {
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--red);
+    font-style: italic;
+    opacity: 0.15;
+    margin-bottom: 16px;
+  }
+
+  .footer-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 0.15em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL LINE */
+  .scroll-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--red);
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* NEPAL FLAG MARK */
+  .flag-mark {
+    font-size: 13px;
+    margin-right: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="tagline"><span class="flag-mark">🇳🇵</span> Nepal Accelerationism</div>
+  <h1 class="hero-title">n<span>/</span>acc</h1>
+  <p class="hero-sub">We were never waiting to be discovered.</p>
+</section>
+
+<!-- MANIFESTO -->
+<article class="manifesto">
+
+  <div class="manifesto-section">
+    <div class="open-line">
+      Say it out loud.
+      <span class="word">Nepal.</span>
+    </div>
+    <p>Say it like it costs something. Like your grandmother said it. Like your father said it on a foreign work site at 2am when nobody was listening. Like the eight hundred thousand who left last year whispered it at the border, looking back once, just once, before they crossed.</p>
+    <p class="heavy">Say it like it's yours. Because it is.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="manifesto-section">
+    <p>You were born at the roof of the world and somehow they made you feel like a basement.</p>
+    <p>Think about what it takes to make a people who survived every empire, every earthquake, every betrayal — who sent their sons up the most brutal mountains on earth and watched them plant flags for other countries' glory — think about what it takes to make <em>those</em> people small.</p>
+    <p>It took generations of being told the real world was somewhere else. It took watching the best leave and calling it success. It took aid that built dependency and elections that built nothing and development plans written in languages our grandmothers never spoke.</p>
+    <p>It took all of that, for decades, relentlessly —</p>
+    <span class="break-line">And even then,<br>they couldn't finish the job.</span>
+    <p>You're still here. You're still trying. You're reading this at God-knows-what-hour because something in you refuses to go quiet.</p>
+    <p class="heavy">That's not nothing. That is everything.</p>
+  </div>
+
+  <hr class="red-divider">
+
+  <div class="manifesto-section">
+    <p class="heavy" style="font-size: clamp(24px, 3.5vw, 38px); margin-bottom: 32px;">Let me tell you what I believe.</p>
+    <p>I believe Nepal is not behind. Nepal is early.</p>
+    <p>I believe the conditions that made us suffer — the infrastructure gaps, the institutional failures, the being-left-out of every system that was supposed to include us — I believe those conditions made us something the comfortable world has never had to become.</p>
+    <div class="stacked">
+      Resourceful beyond reason.<br>
+      Patient beyond logic.<br>
+      Creative in ways that don't have a framework yet<br>because the framework was built for people who had more.
+    </div>
+    <p class="heavy">We are not the third world. We are the first draft of what comes next.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="manifesto-section">
+    <ul class="belief-list">
+      <li>I believe in the woman in Butwal running a business that would have needed a bank and a building and a lawyer a generation ago.</li>
+      <li>I believe in the engineer in Kathmandu solving problems at midnight that the world will discover in five years and call a breakthrough.</li>
+      <li>I believe in the farmer in Mustang who knows more about his land than any outsider ever will.</li>
+      <li>I believe in the student who couldn't afford the right school and taught themselves everything anyway and is quietly, furiously becoming someone nobody saw coming.</li>
+      <li>I believe in every Nepali who was told this country would hold them back and decided to pull the country forward instead.</li>
+    </ul>
+    <em-block>I believe in you. Not the version of you that got out. Not the version waiting to get out. Not the future version. This version. Right now. Cracked and tired and still on fire.</em-block>
+  </div>
+
+  <hr class="divider">
+
+  <div class="manifesto-section">
+    <p>Here is the truth nobody says out loud in this country:</p>
+    <span class="break-line">We are capable of things<br>this place has never seen.</span>
+    <p>Not eventually. Not after the infrastructure improves and the politics stabilizes and the stars align into something resembling permission.</p>
+    <p class="heavy">Now. With broken roads and load shedding and wifi that drops in the middle of everything important.</p>
+    <p>And the reason it hasn't happened at scale is not talent. We have more talent per square kilometer than countries that are eating the world.</p>
+    <p>The reason is belief. We have an ancient, deep, collective wound that says: <em>not us, not here, not yet.</em></p>
+    <p class="heavy" style="color: var(--red);">This manifesto is a knife in that wound.</p>
+  </div>
+
+  <hr class="red-divider">
+
+  <div class="manifesto-section">
+    <p class="heavy" style="margin-bottom: 40px;">n/acc is not a brand. It is a before and after line.</p>
+    <div class="stacked">
+      <span class="crossed">Before: we exported our people and called it survival.</span><br>
+      <span class="after">After: we build here and call it the beginning.</span><br><br>
+      <span class="crossed">Before: we waited for systems never designed to include us.</span><br>
+      <span class="after">After: we build systems and decide who they include.</span><br><br>
+      <span class="crossed">Before: Nepal was a place people left to become something.</span><br>
+      <span class="after">After: Nepal is a place people build to prove something.</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="manifesto-section">
+    <p>We will be uncomfortable. We will fail in public. We will build companies that die and ideas that embarrass us and we will document every scar because the next person deserves a map, not a myth.</p>
+    <p>We will disagree with each other. Loudly. Because that's what people who care do.</p>
+    <p>We will not perform unity for foreign consumption. We will not make our struggle aesthetic for someone else's inspiration. We will not wait for validation from cities that have been validating themselves for decades while we watched.</p>
+    <span class="break-line">But we will build.<br>God, we will build.</span>
+    <p>We will build until the question stops being "why Nepal" and starts being "why did it take this long."</p>
+    <p>We will build for every Nepali who was told to dream smaller. For every parent who worked themselves hollow so their child could have options. For every child who is right now, today, growing up in this country deciding whether they're allowed to want more.</p>
+    <p class="heavy" style="font-size: clamp(26px, 4vw, 44px); text-align: center; margin: 48px 0;">They are.<br><span style="color: var(--red); font-style: italic;">You are.</span></p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="manifesto-section" style="text-align: center;">
+    <p style="font-family: 'Playfair Display', serif; font-size: clamp(20px, 3vw, 28px); font-style: italic; color: var(--cream);">The mountain was always ours.</p>
+    <p style="color: var(--muted);">We just forgot we were the ones who climbed it first.</p>
+  </div>
+
+  <hr class="red-divider">
+
+  <div class="manifesto-section" style="text-align: center;">
+    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.15em; color: var(--muted);">This is n/acc.</p>
+    <p class="heavy" style="font-size: clamp(24px, 4vw, 42px); margin: 16px 0;">This is Nepal accelerating.</p>
+    <p>Not for anyone else's timeline. Not by anyone else's definition. Not toward anyone else's vision of what we should be.</p>
+    <p class="heavy" style="color: var(--red); font-size: clamp(22px, 3.5vw, 36px); margin-top: 32px;">Ours. Completely. Finally. Now.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="manifesto-section" style="text-align: center;">
+    <p style="font-family: 'EB Garamond', serif; font-style: italic; font-size: clamp(18px, 2.5vw, 24px); color: var(--muted); line-height: 2;">
+      We were never waiting to be discovered.<br>
+      We were waiting for enough of us to stop waiting.<br>
+      That moment is this one.
+    </p>
+    <span class="break-line" style="font-size: clamp(52px, 12vw, 120px); margin-top: 40px;">Get up.</span>
+  </div>
+
+</article>
+
+<!-- BE A PART OF US -->
+<section class="ending">
+  <div class="ending-big">Be a part<br>of <span>us.</span></div>
+  <p class="ending-sub">We are laying the groundwork. The building starts now.</p>
+</section>
+
+<div class="cta-section">
+  <div class="cta-grid">
+    <div class="cta-card" onclick="selectRole('founder')">
+      <div class="cta-number">01 —</div>
+      <div class="cta-title">You have an idea and the hunger to execute.</div>
+      <p class="cta-desc">You need awareness, community, and the right room. We want to hear from you.</p>
+    </div>
+    <div class="cta-card" onclick="selectRole('funded')">
+      <div class="cta-number">02 —</div>
+      <div class="cta-title">You're building and need to be funded.</div>
+      <p class="cta-desc">You have traction or a vision sharp enough to cut. Tell us what you're building.</p>
+    </div>
+    <div class="cta-card" onclick="selectRole('funder')">
+      <div class="cta-number">03 —</div>
+      <div class="cta-title">You believe in this and want to fund it.</div>
+      <p class="cta-desc">You see what we see. Nepal is early. Let's talk about what that's worth.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT FORM -->
+<section class="contact-section">
+  <div class="contact-header">Write to us</div>
+
+  <div id="contactForm">
+    <div class="form-row">
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="What do we call you">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Where we reach you">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>I am here because</label>
+      <select id="role">
+        <option value="" disabled selected>Choose your reason</option>
+        <option value="idea">I have an idea and need awareness / community</option>
+        <option value="funded">I'm building and need funding</option>
+        <option value="funder">I want to fund n/acc or its companies</option>
+        <option value="other">Something else entirely</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Tell us everything</label>
+      <textarea id="message" placeholder="What are you building? What do you need? What do you believe?"></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="handleSubmit()">Send it —</button>
+
+    <p class="form-note">
+      We are just getting started. No team, no office, no pretense.<br>
+      Just a conviction that this has to exist. Your message will reach the founder directly.
+    </p>
+  </div>
+
+  <div class="success-msg" id="successMsg">
+    <h3>We got you.</h3>
+    <p>Your message reached us. We'll be in touch.<br>Keep building.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">n/acc</div>
+  <p class="footer-text">🇳🇵 Nepal Accelerationism — Founded in exhaustion. Built in spite of it.</p>
+</footer>
+
+<script>
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (scrollTop / docHeight) * 100;
+    document.getElementById('scrollLine').style.width = pct + '%';
+  });
+
+  // Intersection observer for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.manifesto-section').forEach(s => observer.observe(s));
+
+  // Select role from CTA cards
+  function selectRole(role) {
+    const map = { founder: 'idea', funded: 'funded', funder: 'funder' };
+    document.getElementById('role').value = map[role];
+    document.querySelector('.contact-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Handle form submit
+  function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const role = document.getElementById('role').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !role || !message) {
+      alert('Fill in every field. We want to know who you are.');
+      return;
+    }
+
+    const btn = document.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    // Mailto fallback — works without a backend
+    const subject = encodeURIComponent(`n/acc — ${role}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nReason: ${role}\n\n${message}`);
+    window.open(`mailto:hello@nepalaccelerates.com?subject=${subject}&body=${body}`);
+
+    setTimeout(() => {
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successMsg').classList.add('show');
+    }, 800);
+  }
+</script>
+</body>
+</html>
